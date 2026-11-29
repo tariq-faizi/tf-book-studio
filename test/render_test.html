@@ -1,0 +1,19 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../app/assets/css/fonts.css"><link rel="stylesheet" href="../app/assets/css/book.css">
+<style>body{margin:0;background:#888}#measure{position:absolute;left:-99999px;top:0}#out .page{margin:8px;display:inline-block;vertical-align:top}</style></head>
+<body><div id="app"><div id="out"></div></div><div id="measure"></div><div id="printroot"></div>
+<script src="../app/assets/js/data.js"></script><script src="../app/assets/js/store.js"></script><script src="../app/assets/js/v11.js"></script><script src="../app/assets/js/render.js"></script><script src="../app/assets/js/sample.js"></script>
+<script>
+window.RESULT=null;
+window.run=async function(o){
+  o=o||{}; var b=BS.createSample();
+  if(o.tpl) BS.applyTemplate(b,o.tpl,false); if(o.page){b.page=o.page;var pg=BS.pageOf(o.page);b.mt=pg.m.t;b.mb=pg.m.b;b.mi=pg.m.i;b.mo=pg.m.o;}
+  if(o.layout) b.cover.layout=o.layout; if(o.patch) for(var k in o.patch) b[k]=o.patch[k];
+  var t0=Date.now(); var r=await BS.paginate(b,{host:document.getElementById('measure')});
+  var over=[]; var out=document.getElementById('out'); out.innerHTML=''; BS.styleBook(out,b);
+  r.pages.forEach(function(p,i){ out.appendChild(p); });
+  r.pages.forEach(function(p,i){ var pc=p.querySelector('.pc'); if(pc&&p._kind!=='cover'){ var f=pc.querySelector('.flow'),n=pc.querySelector('.notes'); var h=f.offsetHeight+(n&&n.offsetHeight||0); if(h>pc.clientHeight+1) over.push([i,h,pc.clientHeight]); if(!f.textContent.trim()&&!f.querySelector('img')) over.push([i,'EMPTY']); } });
+  if(o.print) BS.printMount(b,r.pages);
+  return window.RESULT={count:r.count,ms:Date.now()-t0,toc:r.toc.map(function(t){return t.title+'='+t.page}),over:over};
+};
+</script></body></html>

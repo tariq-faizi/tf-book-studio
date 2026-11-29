@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ps" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>TF Book Studio</title>
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/book.css">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<div id="app"><div style="padding:40px 20px;text-align:center;font-family:sans-serif">TF Book Studio…</div></div>
+<div id="measure"></div>
+<div id="printroot"></div>
+<div id="toast" class="toast"></div>
+<script>
+window.onerror = function(m, s, l){ try{ var t = document.getElementById('toast'); t.textContent = 'Error: ' + m + ' (' + String(s).split('/').pop() + ':' + l + ')'; t.className = 'toast show'; }catch(e){} };
+(function(){
+  var ok = true;
+  try{ new Function('async function a(){}'); ok = !!(window.Promise && window.CSS && CSS.supports && CSS.supports('--a', '0')); }catch(e){ ok = false; }
+  window.BS_OLD = !ok;
+  if(!ok) document.getElementById('app').innerHTML = '<div style="padding:40px 22px;text-align:center;font-family:sans-serif;line-height:2">د دې تلیفون «Android System WebView» ډېر زوړ دی. مهرباني وکړئ له Play Store څخه یې تازه کړئ او اپلیکېشن بیا پرانیزئ.<br><br>The Android System WebView on this phone is too old. Please update it from the Play Store and reopen the app.</div>';
+})();
+</script>
+<script src="js/data.js"></script>
+<script src="js/store.js"></script>
+<script src="js/v11.js"></script>
+<script src="js/render.js"></script>
+<script src="js/sample.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/book.js"></script>
+<script src="js/editor.js"></script>
+<script src="js/sections.js"></script>
+<script src="js/home.js"></script>
+<script src="js/v12.js"></script>
+<script src="js/v13.js"></script>
+<script src="js/v13ui.js"></script>
+<script>if(!window.BS_OLD && window.BS && BS.ui) BS.ui.start();</script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+/* Bundled fonts — all SIL Open Font License 1.1 (see /licenses in the project). */
+@font-face{font-family:"BS Naskh";src:url("../fonts/NotoNaskhArabic-VF.ttf") format("truetype");font-weight:400 700;font-display:block}
+@font-face{font-family:"BS Amiri";src:url("../fonts/Amiri-Regular.ttf") format("truetype");font-weight:400;font-display:block}
+@font-face{font-family:"BS Amiri";src:url("../fonts/Amiri-Bold.ttf") format("truetype");font-weight:700;font-display:block}
+@font-face{font-family:"BS Scheherazade";src:url("../fonts/ScheherazadeNew-Regular.ttf") format("truetype");font-weight:400;font-display:block}
+@font-face{font-family:"BS Scheherazade";src:url("../fonts/ScheherazadeNew-Bold.ttf") format("truetype");font-weight:700;font-display:block}
+@font-face{font-family:"BS Lateef";src:url("../fonts/Lateef-Regular.ttf") format("truetype");font-weight:400;font-display:block}
+@font-face{font-family:"BS Lateef";src:url("../fonts/Lateef-Bold.ttf") format("truetype");font-weight:700;font-display:block}
+@font-face{font-family:"BS Vazirmatn";src:url("../fonts/Vazirmatn-VF.ttf") format("truetype");font-weight:100 900;font-display:block}
+@font-face{font-family:"BS Estedad";src:url("../fonts/Estedad-VF.ttf") format("truetype");font-weight:100 900;font-display:block}
+@font-face{font-family:"BS Nastaliq";src:url("../fonts/NotoNastaliqUrdu-VF.ttf") format("truetype");font-weight:400 700;font-display:block}
+@font-face{font-family:"BS Kufi";src:url("../fonts/NotoKufiArabic-VF.ttf") format("truetype");font-weight:100 900;font-display:block}
+@font-face{font-family:"BS Lora";src:url("../fonts/Lora-VF.ttf") format("truetype");font-weight:400 700;font-style:normal;font-display:block}
+@font-face{font-family:"BS Lora";src:url("../fonts/Lora-Italic-VF.ttf") format("truetype");font-weight:400 700;font-style:italic;font-display:block}
+@font-face{font-family:"BS Playfair";src:url("../fonts/PlayfairDisplay-VF.ttf") format("truetype");font-weight:400 900;font-display:block}

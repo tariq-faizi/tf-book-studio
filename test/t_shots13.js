@@ -1,0 +1,35 @@
+// Screenshots of the 1.3 screens (360x780) + PDF of a poetry book for the chooser/preview/PDF comparison.
+const {open}=require('./cdp.js');const out=process.argv[2]||__dirname+'/evidence/v1.3';require('fs').mkdirSync(out,{recursive:true});
+(async()=>{const p=await open(__dirname+'/../app/assets/index.html',360,780);const wait=ms=>new Promise(r=>setTimeout(r,ms));
+ await p.ev("localStorage.clear();location.reload()");await wait(1300);
+ await p.ev(`(function(){var G='ډېر ښکلی دی زما د زړه وطن ګرانه\\nپه هر ګام کې یې ږغېږي مینه ځانه\\nڅوک چې ووايي چې ځه له دې ښاره\\nزه به ووایم چې نه ځم له خپل کوره\\nد غرونو سیوري ته ناست یم ښه په ارام\\nد ویالې غږ راته وايي ژوند دی خوږ\\nړوند هم ویني د دې خاورې ښکلا ټوله\\nڼه ده دا مینه چې ورکېږي له زړه';
+  var b=BS.createBook({title:'د زړه غږ',subtitle:'غزلیزه ټولګه',author:'طارق فیضي',lang:'ps',genre:'ghazal',page:'A5',template:'diwan',target:0});b.info.press='د ګردېز مطبعه';b.info.edition='لومړی';b.info.printRun='1000';b.publisher='کتاب سټیډیو';b.city='ګردېز';b.info.rights=BS.RIGHTS.ps;
+  b.sections.forEach(function(s){if(s.type==='preface'){s.on=true;BS.setContent(b,s,'<p>دا زما د غزلونو لومړۍ ټولګه ده. په دې کې هغه شعرونه راغلي چې ما په تېرو څو کلونو کې لیکلي دي.</p><p>هیله ده چې لوستونکو ته خوند ورکړي.</p>');s.done=true}if(s.type==='dedication'){BS.setContent(b,s,'<p>خپل پلار ته، چې لومړی شعر یې راوښود.</p>');s.done=true}if(s.type==='copyright'||s.type==='toc')s.on=true;if(s.type==='backcover'){s.on=true;BS.setContent(b,s,'<p>دا ټولګه د زړه غږ دی؛ د مینې، وطن او ژوند شعرونه.</p>')}});
+  b.coverDone=true;var cur=b.sections.filter(function(s){return s.type==='poem'})[0];var D=['two','arch','corners','double','zebra','qbox','lead','lined'];
+  for(var i=1;i<=8;i++){if(i>1)cur=BS.addItem(b,cur);cur.title='غزل '+BS.nativeDigits(i);cur.foot='ګردېز، ۱۴۰۵';var h=BS.poemHTML(G);cur.first=BS.poemFirstLine(h);BS.setContent(b,cur,h);var d=BS.poemDefaults(D[i-1]);BS.setPoemLook(b,cur,{design:D[i-1],ptitle:d.ptitle,vcenter:d.vcenter,newPage:d.newPage,endOrn:d.endOrn},'own');}
+  BS.saveBook(b);window.G=b.id;window.D=D;BS.ui.root(BS.ui.dash);BS.ui.openBook(b.id)})()`);
+ const S=async(n,ms)=>{await wait(ms||400);await p.shot(out+'/'+n+'.png');};
+ const cv=async(side,grp,n,scroll)=>{await p.ev("BS.ui.cur.cvS={side:'"+side+"',grp:'"+grp+"'};BS.ui.cur.tab='cover';BS.ui.redraw();");await wait(300);if(scroll)await p.ev("document.querySelector('.body').scrollTop="+scroll);await S(n);};
+ await S('01-sections-order');await p.ev("document.querySelector('.body').scrollTop=520");await S('01b-sections-lower');
+ await cv('front','lay','02-front-cover-layouts');await cv('front','lay','02b-front-cover-layouts-more',420);await cv('front','text','02c-front-cover-text');await cv('front','color','02d-front-cover-colours');await cv('front','img','02e-front-cover-image');await cv('front','deco','02f-front-cover-decor');
+ await cv('back','lay','03-back-cover-layouts');await cv('back','color','03b-back-cover-colours-suggested');await cv('back','text','03c-back-cover-text');await cv('back','deco','03d-back-cover-decor');
+ await p.ev("BS.ui.cur.tab='parts';BS.ui.redraw();(function(){var b=BS.ui.cur.book;b.tocEdit=b.tocEdit||{};b.tocEdit[b.sections.filter(function(s){return s.type==='poem'})[2].id]={hide:true};b.tocEdit[b.sections.filter(function(s){return s.type==='poem'})[0].id]={t:'لومړی غزل — وطن'};BS.ui.openSection(b.sections.filter(function(s){return s.type==='toc'})[0].id)})()");await S('04-toc-editor',1500);
+ await p.ev("document.querySelector('.body').scrollTop=600");await S('04b-toc-editor-lower');
+ await p.ev("BS.back();(function(){var b=BS.ui.cur.book;BS.ui.openSection(b.sections.filter(function(s){return s.type==='copyright'})[0].id)})()");await S('05-book-info',1500);
+ await p.ev("document.querySelector('.body').scrollTop=document.querySelector('.body').scrollHeight");await S('05b-book-info-page');
+ await p.ev("BS.back();BS.ui.bulkPaste(BS.ui.cur.book)");await S('06-bulk-paste-empty');
+ await p.ev("(function(){var e=document.querySelector('textarea.bulkta');e.value='### سریزه\\nدا د سریزې نوی متن دی.\\n\\n### ډالۍ\\nخپلې مور ته\\n\\n### شعرونه\\n# د سپرلي غزل\\nمصرع یو\\nمصرع دوه\\n***\\n# د مني غزل\\nمصرع درې\\nمصرع څلور\\n***\\nبې سرلیکه شعر\\nبله کرښه\\n\\n### د شاعر پېژندنه\\nشاعر په ګردېز کې زېږېدلی.';e.dispatchEvent(new Event('input'))})()");await wait(500);
+ await p.ev("document.querySelector('.body').scrollTop=260");await S('06b-bulk-paste-preview');
+ await p.ev("document.querySelector('.applybtn').click()");await S('06c-bulk-paste-confirm');
+ await p.ev("document.querySelectorAll('.modal .mf .btn')[0].click();BS.back();(function(){var b=BS.ui.cur.book;BS.ui.openSection(b.sections.filter(function(s){return s.type==='poem'})[1].id)})()");await S('07-poem-page',2600);
+ await p.ev("document.querySelector('.body').scrollTop=420");await S('07b-poem-page-designs',1500);
+ console.log('poem screen',await p.ev("JSON.stringify([document.documentElement.scrollWidth,!!document.querySelector('.dzs.real'),document.querySelectorAll('.dzs.real .tile .page').length])"));
+ await p.ev("(function(){var b=BS.ui.cur.book;BS.ui.styleSheet(b,b.sections.filter(function(s){return s.type==='poem'})[1],function(){})})()");await S('08-poem-designs-sheet',3500);
+ await p.ev("(function(){var m=document.querySelector('.modal .mb')||document.querySelector('.modal');var t=document.querySelector('.tiles.dz.real');var sc=t;while(sc&&sc.scrollHeight<=sc.clientHeight+2)sc=sc.parentNode;window.SC=sc;sc.scrollTop=t.offsetTop-10})()");await S('08b-poem-designs-sheet-grid',3500);
+ await p.ev("SC.scrollTop+=620");await S('08c-poem-designs-sheet-grid-2',3500);
+ await p.ev("SC.scrollTop+=620");await S('08d-poem-designs-sheet-grid-3',3500);
+ console.log('sheet tiles drawn',await p.ev("document.querySelectorAll('.tiles.dz.real .tile .page').length+'/'+document.querySelectorAll('.tiles.dz.real .tile').length"));
+ await p.ev("(function(){var x=document.querySelector('.modal .x')||document.querySelector('.modal .ib');if(x)x.click();BS.ui.root(BS.ui.templatesScreen)})()");await S('09-templates',600);
+ await p.ev("(function(){var r=[].filter.call(document.querySelectorAll('.tplrow'),function(x){return /دیوان/.test(x.textContent)})[0];var b=document.querySelector('.body');if(r)b.scrollTop=r.offsetTop-70})()");await S('09b-poetry-templates',600);
+ await p.ev("document.querySelector('.body').scrollTop+=560");await S('09c-poetry-templates-2',600);
+ p.close();})();

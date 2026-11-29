@@ -1,0 +1,25 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../app/assets/css/fonts.css"><link rel="stylesheet" href="../app/assets/css/book.css">
+<style>body{margin:0;background:#777}#measure{position:absolute;left:-99999px;top:0}#out .page{margin:6px;display:inline-block;vertical-align:top}</style></head>
+<body><div id="app"><div id="out"></div></div><div id="measure"></div><div id="printroot"></div>
+<script src="../app/assets/js/data.js"></script><script src="../app/assets/js/store.js"></script><script src="../app/assets/js/v11.js"></script><script src="../app/assets/js/render.js"></script>
+<script>
+var GH='ډېر ښکلی دی زما د زړه وطن ګرانه\nپه هر ګام کې یې ږغېږي مینه ځانه\nڅوک چې ووايي چې ځه له دې ښاره\nزه به ووایم چې نه ځم له خپل کوره\nد غرونو سیوري ته ناست یم ښه په ارام\nد ویالې غږ راته وايي ژوند دی خوږ\nړوند هم ویني د دې خاورې ښکلا ټوله\nڼه ده دا مینه چې ورکېږي له زړه\nطارقه! ته د قلم په ژبه ووایه\nچې پښتو ژبه ده ځلانده ستوري ۍ ئ ې';
+var RB='ژوند یوه لنډه شېبه ده تېرېږي\nلکه د سیند اوبه چې بهېږي\nهغه څوک ښه دی چې مینه وکړي\nنور هر څه دلته پاتې کېږي';
+var LD='سپوږمیه سر وهه راخېژه\nیار مې د ګلو لو کوي ګوتې رېبینه\n\nپه لویو غرو د خدای نظر دی\nپه سر یې واورې اوروي چاپېر ګلونه\n\nکه په میوند کې شهید نه شوې\nخدایږو لالیه بې ننګۍ ته دې ساتینه';
+var FR='زه یوه ونه یم\nد غره په لمن کې ولاړه\n\nباد راځي\nاو زما پاڼې\nله ځان سره وړي\n\nخو ریښې مې\nپه خاوره کې ژورې دي';
+window.run=async function(o){
+  o=o||{}; var b=BS.createBook({title:'د زړه غږ',author:'طارق فیضي',lang:'ps',genre:o.genre||'ghazal',page:'A5'}); b.takhallus='طارقه';
+  b.sections=b.sections.filter(function(s){return s.type!=='poem'});
+  var body=[]; BS.POEM_DESIGNS.forEach(function(d,i){ var s=BS.newSection('poem',d.name.ps.split(' — ')[0]); s.own=true; s.style=BS.poemDefaults(d.id); s.style.takh=true; if(o.patch) for(var k in o.patch) s.style[k]=o.patch[k];
+    var t=d.id==='rubai'?RB:d.id==='landay'?LD:(d.mode==='line'?FR:GH); BS.setContent(b,s,BS.poemHTML(t)); s.foot=i%3===0?'ګردېز، ۱۴۰۵':''; body.push(s); });
+  var at=0; b.sections.forEach(function(s,i){ if(BS.zoneOf(s)==='front') at=i+1; }); [].splice.apply(b.sections,[at,0].concat(body));
+  var only={}; body.forEach(function(s){only[s.id]=1}); if(o.toc) b.sections.forEach(function(s){ if(s.type==='toc') only[s.id]=1; });
+  var r=await BS.paginate(b,{host:document.getElementById('measure'),only:only,noCover:true});
+  var out=document.getElementById('out'); out.innerHTML=''; BS.styleBook(out,b,'pages'); var over=[];
+  r.pages.forEach(function(p,i){ out.appendChild(p); });
+  r.pages.forEach(function(p,i){ var pc=p.querySelector('.pc'),f=pc.querySelector('.flow'); if(f.offsetHeight>pc.clientHeight+1) over.push(i); });
+  if(o.print) BS.printMount(b,r.pages);
+  return {count:r.count,over:over,toc:r.toc.length};
+};
+</script></body></html>
